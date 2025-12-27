@@ -1,0 +1,19 @@
+[package]
+name = "orthogonal-cuckoo-filter-mesh"
+version = "0.1.0"
+authors = ["Adrian Robinson", "Antigravity <google-deepmind>"]
+edition = "2021"
+description = "A distributed consensus layer for uncorrelated false positives using orthogonal cuckoo filters."
+license = "MIT"
+readme = "README.md"
+keywords = ["cuckoo", "consensus", "probabilistic", "orthogonal", "gossip"]
+categories = ["network-programming", "data-structures"]
+repository = "https://github.com/transilluminate/expandable-cuckoo"
+
+[package.metadata.tarpaulin]
+out = ["Html", "Stdout"]
+all-features = true
+
+[dependencies]
+expandable-cuckoo-filter = { version = "0.1.0", path = "../expandable-cuckoo-filter" }
+dashmap = "5.5" # Thread-safe concurrent HashMap

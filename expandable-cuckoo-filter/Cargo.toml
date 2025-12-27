@@ -1,0 +1,32 @@
+[package]
+name = "expandable-cuckoo-filter"
+version = "0.1.0"
+authors = ["Adrian Robinson", "Antigravity <google-deepmind>"]
+edition = "2021"
+description = "A high-performance, persistent, and auto-expanding Cuckoo Filter with deterministic orthogonality."
+license = "MIT"
+readme = "README.md"
+keywords = ["cuckoo", "filter", "probabilistic", "expandable", "set"]
+categories = ["data-structures", "algorithms"]
+repository = "https://github.com/transilluminate/expandable-cuckoo"
+
+[package.metadata.tarpaulin]
+out = ["Html", "Stdout"]
+all-features = true
+ignore-tests = false
+
+[dependencies]
+cuckoofilter = "0.5" # Latest stable
+parking_lot = "0.12"
+thiserror = "1.0"
+byteorder = "1.5" # For manual serialization
+tracing = "0.1" # Using tracing as seen in reference.rs
+
+[dev-dependencies]
+rand = "0.8"
+proptest = "1.0"
+criterion = "0.5"
+
+[[bench]]
+name = "benchmark"
+harness = false
